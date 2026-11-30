@@ -182,7 +182,7 @@ T.forEach((t,i)=>t.r=RL[i]);
 /* UI */
 let ti=0,qs=[],st={};
 const gen=(f,n=50)=>{const seen=new Set,o=[];for(let k=0;o.length<n&&k<4000;k++){const q=f();if(!seen.has(q.t)){seen.add(q.t);o.push(q)}}return o};
-const ex=q=>{const r=T[ti].r;return`<div class="ex"><b>💡 Açıklama</b>${q.e?`<p>${q.e}</p>`:""}${r?`<p class="rl">📘 Kural: ${r}</p>`:""}</div>`};
+const ex=q=>"";const ex0=q=>{const r=T[ti].r;return`<div class="ex"><b>💡 Açıklama</b>${q.e?`<p>${q.e}</p>`:""}${r?`<p class="rl">📘 Kural: ${r}</p>`:""}</div>`};
 const card=i=>{const q=qs[i],s=st[i];return`<div class="q" id="c${i}"><div class="t"><span class="n">${i+1}.</span>${q.t}</div>${q.o.map((o,j)=>`<button class="op${s?(j==q.a?" ok":j==s.c?" no":""):""}" data-q="${i}" data-o="${j}"${s?" disabled":""}>${o}</button>`).join("")}${s?`<div class="fb">${s.c<0?"Cevap: <b>"+q.o[q.a]+"</b>":s.c==q.a?"✓ Doğru!":"✗ Doğru cevap: <b>"+q.o[q.a]+"</b>"}</div>${ex(q)}`:`<button class="sh" data-q="${i}" data-o="-1">Cevabı gör</button>`}</div>`};
 const sc=()=>{let a=0,b=0,c=0;qs.forEach((q,i)=>{const s=st[i];if(s){s.c<0?c++:s.c==q.a?a++:b++}});$("#sc").innerHTML=`<b class="ok">${a}</b> doğru · <b class="no">${b}</b> yanlış · ${c} cevaba bakıldı · ${qs.length-a-b-c} kaldı`};
 const draw=()=>{const t=T[ti];$("#main").innerHTML=`<span class="tag">${t.g}</span><h1>${t.n}</h1><p class="d">${t.d}</p><div id="sc" class="sc"></div>${qs.map((_,i)=>card(i)).join("")}`;sc();document.querySelectorAll("nav button").forEach((b,i)=>b.classList.toggle("on",i==ti))};
