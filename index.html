@@ -41,8 +41,8 @@ small{color:var(--mu)}
 .ex p{margin:6px 0 0}.ex .rl{color:var(--mu)}
 .sh{border:0;background:none;color:var(--mu);font-size:14px;padding:4px 0;text-decoration:underline}
 @media(max-width:820px){#mb{display:flex}.wrap{padding:14px}h1{font-size:23px}
-nav{position:fixed;z-index:40;left:0;top:0;bottom:0;max-height:none;width:274px;background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;transform:translateX(-105%);transition:transform .2s;box-shadow:4px 0 24px rgba(0,0,0,.14)}
-body.open nav{transform:none}}
+nav{position:fixed;z-index:40;left:0;top:0;bottom:0;max-height:none;height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;width:274px;background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(32px + env(safe-area-inset-bottom,0px));transform:translateX(-105%);transition:transform .2s;box-shadow:4px 0 24px rgba(0,0,0,.14)}
+body.open nav{transform:none}body.open{overflow:hidden}}
 </style></head>
 <body>
 <header><button id="mb" class="ib" aria-label="Menü">☰</button><b>¡Hola! Español A1–A2</b><button id="rf" class="ib"><span>↻</span> Yenile</button></header>
@@ -124,6 +124,8 @@ const TRQ={"qué":"ne","quién":"kim","cuándo":"ne zaman","dónde":"nerede","c�
 const iq=()=>{const[t,a]=P(IQ),c=a.startsWith("cuánt"),L=c?CU:WH,f=t.startsWith("¿___")?cap:x=>x;return mk(t.replace("___","<b>____</b>")+` <small>(${c?"ne kadar / kaç":TRQ[a]})</small>`,f(a),L.map(f),c?`<b>${a}</b> ne kadar / kaç demektir ve ardından gelen isimle cinsiyet ve sayıda uyuşur: cuánto (eril tekil), cuánta (dişil tekil), cuántos (eril çoğul), cuántas (dişil çoğul).`:`<b>${a}</b> = “${TRQ[a]}”.`+(a=="cuál"?" Seçenek içinden seçim veya numara, adres, renk gibi bilgi sorarken cuál; “nedir/ne” diye tanım sorarken qué kullanılır.":a=="por qué"?" Soru olarak “por qué” (ayrı, aksanlı) yazılır; cevap verirken “porque” (birleşik) kullanılır.":""))};
 const AL="¿Hay ____ en casa? (evde biri var mı?)=alguien|No hay ____ en casa. (evde kimse yok)=nadie|¿Quieres ____ de beber? (içecek bir şey)=algo|No quiero ____. (hiçbir şey istemiyorum)=nada|____ llama a la puerta. (biri kapıyı çalıyor)=alguien|No veo a ____. (kimseyi görmüyorum)=nadie|Necesito ____ para mañana. (yarın için bir şey)=algo|No tengo ____ que decir. (söyleyecek bir şeyim yok)=nada|____ vive aquí. (kimse burada yaşamıyor)=nadie|¿Conoces a ____ en Madrid? (Madrid’de tanıdığın biri)=alguien|No hay ____ en la mesa. (masada hiçbir şey yok)=nada|Quiero decirte ____. (sana bir şey söylemek istiyorum)=algo".split("|").map(x=>x.split("="));
 const al=()=>{if(R(10)<7){const[w,g]=P(NO),n=R(2),an=g=="f"?(n?"ninguna":"alguna"):(n?"ningún":"algún");return mk(n?`No tengo <b>____</b> ${w}.`:`¿Tienes <b>____</b> ${w}?`,an,["algún","alguna","ningún","ninguna"],`<b>${w}</b> ${g=="f"?"dişil":"eril"} olduğu için <b>${an}</b>. Alguno/ninguno eril tekil bir isimden önce algún/ningún olur (kısalır); dişilde alguna/ninguna kalır. ${n?"Olumsuz (ninguno): “hiç”.":"Olumlu (alguno): “herhangi bir / bir”."}`)}const[t,a]=P(AL),f=t.startsWith("____")?cap:x=>x;return mk(t.replace("____","<b>____</b>"),f(a),["alguien","nadie","algo","nada"].map(f),`<b>${a}</b>: ${{alguien:"biri (kişi, olumlu)",nadie:"hiç kimse (kişi, olumsuz)",algo:"bir şey (nesne, olumlu)",nada:"hiçbir şey (nesne, olumsuz)"}[a]}. Kişi için alguien/nadie, nesne için algo/nada kullanılır. Olumsuz sözcük fiilden sonra gelirse fiilden önce “no” da gerekir (No veo a nadie); fiilden önce gelirse “no” kullanılmaz.`)};
+const MXD=[["Presente","Alışkanlık veya genel durum → presente",["normalmente","todos los días","los lunes"]],["Indefinido","Bitmiş, tamamlanmış geçmiş zaman ifadesi → indefinido",["ayer","anoche","la semana pasada","el año pasado"]],["Imperfecto","Geçmişte süregelen alışkanlık veya betimleme → imperfecto",["antes","de niño","en mi infancia"]],["Pretérito perfecto","Henüz bitmemiş zaman dilimi (bu hafta, bu yıl) → pretérito perfecto",["esta semana","este mes","este año","esta mañana"]],["Ir a + infinitivo","Yakın gelecek ifadesi → ir a + mastar",["mañana","la próxima semana","el próximo año"]],["Estar + gerundio","Şu an devam eden eylem → estar + gerundio",["ahora mismo","en este momento"]]];
+const mx=()=>{const k=R(6),p=R(6),pn=["yo","tú","él / ella","nosotros","vosotros","ellos / ellas"][p],m=P(MXD[k][2]),v=P(RA),f=[C(v,"pr")[p],C(v,"in")[p],C(v,"im")[p],H[p]+" "+pp(v),C("ir","pr")[p]+" a "+v,C("estar","pr")[p]+" "+g(v)];return mk(`${cap(m)}, ${pn} <b>____</b> (${v}${mn(v)}).`,f[k],f.filter((_,i)=>i!=k),`<b>${m}</b> ifadesi: ${MXD[k][1]}. ${PR[p]} için doğru biçim: <b>${f[k]}</b>.`)};
 const T=[
 {g:"A1",n:"Temel kelimeler",d:"Günler, aylar, renkler, aile ve günlük kelimeler.",f:vq},
 {g:"A1",n:"Artículos (el, la, un, una)",d:"Belirli / belirsiz tanımlıklar: cinsiyet ve çoğul.",f:ar},
@@ -148,7 +150,8 @@ const T=[
 {g:"A2",n:"Pretérito imperfecto",d:"hablaba, comía, era, iba, veía.",f:cj(RA.concat(["ser","ir","ver"]),"im")},
 {g:"A2",n:"Estar + gerundio",d:"estoy comiendo, está leyendo, están durmiendo.",f:ge},
 {g:"A2",n:"Acabar de + infinitivo",d:"Yakın geçmiş: acabo de comer.",f:ab},
-{g:"A2",n:"Alguno, ninguno, alguien, nadie…",d:"algún, ningún, alguien, nadie, algo, nada.",f:al}];
+{g:"A2",n:"Alguno, ninguno, alguien, nadie…",d:"algún, ningún, alguien, nadie, algo, nada.",f:al},
+{g:"A2",n:"Karışık zaman çekimleri",d:"Presente, indefinido, imperfecto, perfecto, ir a ve estar + gerundio bir arada.",f:mx}];
 /* konu başına kural özeti */
 const RL=["Yeni kelimeleri cümle içinde tekrar ederek öğren. İsimleri cinsiyetiyle (el / la) birlikte ezberle.",
 "el / la / los / las belirli (bilinen), un / una / unos / unas belirsiz (ilk kez söz edilen) içindir. Eril: el, un. Dişil: la, una. Çoğul: los, las, unos, unas.",
@@ -173,7 +176,8 @@ const RL=["Yeni kelimeleri cümle içinde tekrar ederek öğren. İsimleri cinsi
 "-ar: aba, abas, aba, ábamos, abais, aban. -er / -ir: ía, ías, ía, íamos, íais, ían. Düzensiz yalnızca ser (era), ir (iba), ver (veía). Alışkanlık ve geçmişteki durum için.",
 "Estar çekilir + gerundio. -ar → -ando, -er / -ir → -iendo. Ünlüden sonra -iendo → -yendo (leer → leyendo).",
 "Acabar çekilir + de + mastar = az önce yaptı.",
-"alguien / nadie kişi, algo / nada nesne için. Alguno / ninguno eril tekil isimden önce algún / ningún olur. İspanyolcada çift olumsuz doğrudur: No veo a nadie."];
+"alguien / nadie kişi, algo / nada nesne için. Alguno / ninguno eril tekil isimden önce algún / ningún olur. İspanyolcada çift olumsuz doğrudur: No veo a nadie.",
+"Zaman ifadesine bak: ayer / la semana pasada → indefinido; antes / de niño → imperfecto; esta semana / este año → perfecto; mañana → ir a + mastar; ahora mismo → estar + gerundio; todos los días → presente."];
 T.forEach((t,i)=>t.r=RL[i]);
 /* UI */
 let ti=0,qs=[],st={};
@@ -184,7 +188,7 @@ const sc=()=>{let a=0,b=0,c=0;qs.forEach((q,i)=>{const s=st[i];if(s){s.c<0?c++:s
 const draw=()=>{const t=T[ti];$("#main").innerHTML=`<span class="tag">${t.g}</span><h1>${t.n}</h1><p class="d">${t.d}</p><div id="sc" class="sc"></div>${qs.map((_,i)=>card(i)).join("")}`;sc();document.querySelectorAll("nav button").forEach((b,i)=>b.classList.toggle("on",i==ti))};
 const load=i=>{ti=i;qs=gen(T[i].f);st={};draw();scrollTo(0,0)};
 $("#nav").innerHTML=["A1","A2"].map(x=>`<h3>${x=="A1"?"A1 – Temel":"A2 – Geçmiş &amp; ileri"}</h3>`+T.map((t,i)=>t.g==x?`<button data-t="${i}">${t.n}</button>`:"").join("")).join("");
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b){document.body.classList.remove("open");return}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(!e.target.closest("nav"))document.body.classList.remove("open");return}
 if(b.dataset.t!=null){load(+b.dataset.t);document.body.classList.remove("open")}
 else if(b.dataset.q!=null){const i=+b.dataset.q;if(!st[i]){st[i]={c:+b.dataset.o};$("#c"+i).outerHTML=card(i);sc()}}
 else if(b.id=="rf"){load(ti);const s=b.firstElementChild;s.classList.remove("sp");void s.offsetWidth;s.classList.add("sp")}
